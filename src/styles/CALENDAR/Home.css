@@ -1,0 +1,84 @@
+body, .home {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  background-color: #eef3fa;
+  color: #333;
+}
+
+.navbar {
+  background-color: #1c3c85;
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.nav-right span {
+  margin-left: 1rem;
+  cursor: pointer;
+}
+
+.container {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.welcome h2 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.card {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.next-appointment button {
+  margin-top: 1rem;
+  background-color: #1c3c85;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+}
+
+.quick-actions .card {
+  text-align: center;
+  padding: 2rem 1rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #1c3c85;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.quick-actions .card:hover {
+  background-color: #d7e5fb;
+}
+
+.summary ul,
+.notifications ul {
+  padding-left: 1.2rem;
+}
+
+.paid {
+  color: green;
+  font-weight: bold;
+}

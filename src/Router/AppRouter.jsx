@@ -6,6 +6,7 @@ import { CalendarPage } from '../Calendar/pages/CalendarPages';
 import { MyAccount } from '../Calendar/pages/MyAccount.jsx';
 import { SelectSpecialty } from '../Calendar/pages/SelectEspecialty.jsx';
 import { Navbar } from '../Calendar/pages/Navbar.jsx';
+import { Home } from '../Calendar/pages/Home.jsx';
 
 
 
@@ -30,7 +31,7 @@ export const AppRouter = () => {
                     (authenticated === "-authenticated") 
 
                         ?  <Route path="/auth" element={ <Login/> } />
-                        :  <Route path="/myaccount" element={ <MyAccount></MyAccount>} />
+                        :  <Route path="/home" element={ <Home></Home>} />
                     
 
                 }
