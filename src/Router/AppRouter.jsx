@@ -4,6 +4,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { Login } from '../auth/Pages/LoginPage.jsx';
 import { CalendarPage } from '../Calendar/pages/CalendarPages';
 import { MyAccount } from '../Calendar/pages/MyAccount.jsx';
+import { SelectSpecialty } from '../Calendar/pages/SelectEspecialty.jsx';
 
 
 
@@ -23,12 +24,12 @@ export const AppRouter = () => {
                 (authenticated === "-authenticated") 
 
                     ?  <Route path="/auth" element={ <Login/> } />
-                    :  <Route path="/calendar" element={ <MyAccount></MyAccount>} />
+                    :  <Route path="/myaccount" element={ <MyAccount></MyAccount>} />
                   
 
             }
 
-          
+            <Route path="/selectspecialty" element={ <SelectSpecialty></SelectSpecialty> } />
            
 
                {/* Redirección por defecto */}

@@ -1,0 +1,130 @@
+.specialty-page {
+  font-family: 'Segoe UI', sans-serif;
+  background: #dce7f6;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.navbar {
+  background: #1c3c85;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  border-radius: 10px;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.lang-btn {
+  background: white;
+  color: #1c3c85;
+  border: none;
+  padding: 0.3rem 0.8rem;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.specialty-content {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.step-circle {
+  background: #1c3c85;
+  color: white;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.title {
+  font-size: 2.5rem;
+  color: #1c3c85;
+  margin-top: 1rem;
+}
+
+.card-grid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  justify-items: center;
+}
+
+.specialty-card {
+  background: white;
+  padding: 2rem 1rem;
+  border-radius: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 250px;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.specialty-card:hover {
+  transform: scale(1.05);
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #1c3c85;
+  margin-bottom: 0.5rem;
+}
+
+.card-divider {
+  height: 2px;
+  width: 50px;
+  background: #cbd6f0;
+  margin: 0.5rem auto 0;
+}
+
+.long-text {
+  text-align: left;
+}
+
+.long-text h3 {
+  font-size: 1.1rem;
+  color: #1c3c85;
+  margin-bottom: 0.5rem;
+}
+
+.long-text p {
+  font-size: 0.85rem;
+  color: #555;
+  margin-bottom: 1rem;
+}
+
+.select-btn {
+  background: #1c3c85;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+ 
