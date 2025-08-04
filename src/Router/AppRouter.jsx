@@ -5,6 +5,7 @@ import { Login } from '../auth/Pages/LoginPage.jsx';
 import { CalendarPage } from '../Calendar/pages/CalendarPages';
 import { MyAccount } from '../Calendar/pages/MyAccount.jsx';
 import { SelectSpecialty } from '../Calendar/pages/SelectEspecialty.jsx';
+import { Navbar } from '../Calendar/pages/Navbar.jsx';
 
 
 
@@ -16,29 +17,38 @@ export const AppRouter = () => {
         const authenticated = "not-authenticated"; // Example authentication state
 
     return (
+
+
+        <div>
+
+            <Navbar></Navbar>
+
+            <Routes>
+
+                {
+
+                    (authenticated === "-authenticated") 
+
+                        ?  <Route path="/auth" element={ <Login/> } />
+                        :  <Route path="/myaccount" element={ <MyAccount></MyAccount>} />
+                    
+
+                }
+
+                <Route path="/selectspecialty" element={ <SelectSpecialty></SelectSpecialty> } />
+            
+
+                {/* Redirección por defecto */}
+
+            <Route path="/*" element={<Navigate to="/auth" />} />
+            
+            
+            
+            </Routes>
+
+
+        </div>
    
-        <Routes>
-
-            {
-
-                (authenticated === "-authenticated") 
-
-                    ?  <Route path="/auth" element={ <Login/> } />
-                    :  <Route path="/myaccount" element={ <MyAccount></MyAccount>} />
-                  
-
-            }
-
-            <Route path="/selectspecialty" element={ <SelectSpecialty></SelectSpecialty> } />
-           
-
-               {/* Redirección por defecto */}
-
-           <Route path="/*" element={<Navigate to="/auth" />} />
-          
-          
-          
-        </Routes>
 
     );
     

@@ -14,13 +14,8 @@ export const SelectSpecialty = () => {
 
   return (
     <div className="specialty-page">
-      <div className="navbar">
-        <h2 className="logo">CITAPRO</h2>
-        <div className="navbar-right">
-          <span>Contacts</span>
-          <button className="lang-btn">EN/ES</button>
-        </div>
-      </div>
+      
+      
 
       <div className="specialty-content">
         <div className="step-circle">1</div>
