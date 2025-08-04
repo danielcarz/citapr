@@ -1,20 +1,35 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 
-import { LoginPage } from '../auth/Pages/LoginPage';
+import { Login } from '../auth/Pages/LoginPage.jsx';
 import { CalendarPage } from '../Calendar/pages/CalendarPages';
+import { MyAccount } from '../Calendar/pages/MyAccount.jsx';
 
 
 
 
 // Example pages/components
 
-export const AppRouter = () => (
+export const AppRouter = () => {
+
+        const authenticated = "not-authenticated"; // Example authentication state
+
+    return (
    
         <Routes>
 
-            <Route path="/auth" element={ <LoginPage/> } />
-            <Route path="/calendar" element={ <CalendarPage/> } />
+            {
+
+                (authenticated === "-authenticated") 
+
+                    ?  <Route path="/auth" element={ <Login/> } />
+                    :  <Route path="/calendar" element={ <MyAccount></MyAccount>} />
+                  
+
+            }
+
+          
+           
 
                {/* Redirección por defecto */}
 
@@ -23,6 +38,8 @@ export const AppRouter = () => (
           
           
         </Routes>
+
+    );
     
-);
+};
 
