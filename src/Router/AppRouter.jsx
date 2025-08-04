@@ -42,6 +42,8 @@ export const AppRouter = () => {
                 {/* Redirección por defecto */}
 
             <Route path="/*" element={<Navigate to="/auth" />} />
+
+            <Route path="/calendar" element={<CalendarPage />} />
             
             
             
