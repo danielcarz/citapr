@@ -1,27 +1,15 @@
 import React from 'react';
 
-import { enUS } from 'date-fns/locale';
+import {localizer} from '../../Helpers/';
 
+import { Calendar } from 'react-big-calendar';
 
-
-import { Calendar, dateFnsLocalizer } from 'react-big-calendar';
-
-import { addHours, format, parse, startOfWeek, getDay  } from 'date-fns';
+import { addHours } from 'date-fns';
 
 import 'react-big-calendar/lib/css/react-big-calendar.css'
 
 
-const locales = {
-  'en-US': enUS,
-}
 
-const localizer = dateFnsLocalizer({
-  format,
-  parse,
-  startOfWeek,
-  getDay,
-  locales,
-})
 
 const events = [{
 

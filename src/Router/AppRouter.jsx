@@ -28,7 +28,7 @@ export const AppRouter = () => {
 
                 {
 
-                    (authenticated === "-authenticated") 
+                    (authenticated === "not-authenticated") 
 
                         ?  <Route path="/auth" element={ <Login/> } />
                         :  <Route path="/home" element={ <Home></Home>} />
