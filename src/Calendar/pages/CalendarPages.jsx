@@ -1,8 +1,12 @@
 import React, { useState } from 'react';
 import { Calendar } from 'react-big-calendar';
 import { addHours } from 'date-fns';
-import 'react-big-calendar/lib/css/react-big-calendar.css';
 import { localizer, getMessageEs } from '../../Helpers/';
+
+import { CalendarEvents } from '../Components/CalendarEvents.jsx';
+
+import 'react-big-calendar/lib/css/react-big-calendar.css';
+
 
 const events = [{
   title: 'Doctor Appointment',
@@ -13,7 +17,7 @@ const events = [{
 }];
 
 export const CalendarPage = () => {
-    
+
   const [currentView, setCurrentView] = useState('month');
 
   const eventsStyleGetter = () => ({
@@ -30,7 +34,7 @@ export const CalendarPage = () => {
   return (
     <div>
       <Calendar
-        culture='es'
+        culture='es' 
         localizer={localizer}
         events={events}
         startAccessor="start"
@@ -41,6 +45,10 @@ export const CalendarPage = () => {
         views={['month', 'week', 'day', 'agenda']}
         view={currentView}
         onView={setCurrentView}
+        components={
+
+            { event: CalendarEvents }
+        }
       />
     </div>
   );
