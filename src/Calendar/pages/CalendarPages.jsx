@@ -18,7 +18,19 @@ const events = [{
 
 export const CalendarPage = () => {
 
-  const [currentView, setCurrentView] = useState('month');
+   const [currentView, setCurrentView] = useState(
+    () => localStorage.getItem('lastView') || 'month');
+
+
+  const onDoubleClick = (e) => {
+    console.log({ doubleClick: e });  
+  }
+
+
+  const onViewChanged = (view) => {
+    setCurrentView(view);
+    localStorage.setItem('lastView', view);
+  };
 
   const eventsStyleGetter = () => ({
     style: {
@@ -44,11 +56,14 @@ export const CalendarPage = () => {
         eventPropGetter={eventsStyleGetter}
         views={['month', 'week', 'day', 'agenda']}
         view={currentView}
-        onView={setCurrentView}
+        defaultView={'month'}
         components={
 
             { event: CalendarEvents }
         }
+
+        onDoubleClickEvent={ onDoubleClick }
+        onView={ onViewChanged }
       />
     </div>
   );

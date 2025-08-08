@@ -44,6 +44,8 @@ export const AppRouter = () => {
             <Route path="/*" element={<Navigate to="/auth" />} />
 
             <Route path="/calendar" element={<CalendarPage />} />
+
+            <Route path="/myaccount" element={<MyAccount />} /> 
             
             
             
