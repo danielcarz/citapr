@@ -1,67 +1,91 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+// src/Router/AppRouter.jsx
+import React from 'react'
+import { Routes, Route, Navigate } from 'react-router-dom'
 
-import { Login } from '../auth/Pages/LoginPage.jsx';
-import { CalendarPage } from '../Calendar/pages/CalendarPages';
-import { MyAccount } from '../Calendar/pages/MyAccount.jsx';
-import { SelectSpecialty } from '../Calendar/pages/SelectEspecialty.jsx';
-import { Navbar } from '../Calendar/pages/Navbar.jsx';
-import { Home } from '../Calendar/pages/Home.jsx';
-import { Appointments } from '../Calendar/pages/Appointments.jsx';
-import { Doctors } from '../Calendar/pages/Doctors.jsx';
+import { Login } from '../auth/Pages/LoginPage.jsx'
+import { CalendarPage } from '../Calendar/pages/CalendarPages'
+import { MyAccount } from '../Calendar/pages/MyAccount.jsx'
+import { SelectSpecialty } from '../Calendar/pages/SelectEspecialty.jsx'
+import { Navbar } from '../Calendar/pages/Navbar.jsx'
+import { Home } from '../Calendar/pages/Home.jsx'
+import { Appointments } from '../Calendar/pages/Appointments.jsx'
+import { Doctors } from '../Calendar/pages/Doctors.jsx'
 
+// Chequeo súper simple usando localStorage (sin context)
+const isAuthenticated = () => localStorage.getItem('auth') === 'true'
 
-
-
-
-// Example pages/components
+const ProtectedRoute = ({ children }) => {
+  return isAuthenticated() ? children : <Navigate to="/auth" replace />
+}
 
 export const AppRouter = () => {
+  return (
+    <div>
+      {isAuthenticated() && <Navbar />}
 
-        const authenticated = "not-authenticated"; // Example authentication state
+      <Routes>
+        {/* Público */}
+        <Route path="/auth" element={<Login />} />
 
-    return (
+        {/* Privado */}
+        <Route
+          path="/home"
+          element={
+            <ProtectedRoute>
+              <Home />
+            </ProtectedRoute>
+          }
+        />
 
+        <Route
+          path="/selectspecialty"
+          element={
+            <ProtectedRoute>
+              <SelectSpecialty />
+            </ProtectedRoute>
+          }
+        />
 
-        <div>
+        <Route
+          path="/calendar"
+          element={
+            <ProtectedRoute>
+              <CalendarPage />
+            </ProtectedRoute>
+          }
+        />
 
-            <Navbar></Navbar>
+        <Route
+          path="/myaccount"
+          element={
+            <ProtectedRoute>
+              <MyAccount />
+            </ProtectedRoute>
+          }
+        />
 
-            <Routes>
+        <Route
+          path="/appointments"
+          element={
+            <ProtectedRoute>
+              <Appointments />
+            </ProtectedRoute>
+          }
+        />
 
-                {
+        <Route
+          path="/doctors"
+          element={
+            <ProtectedRoute>
+              <Doctors />
+            </ProtectedRoute>
+          }
+        />
 
-                    (authenticated === "-authenticated") 
-
-                        ?  <Route path="/auth" element={ <Login/> } />
-                        :  <Route path="/home" element={ <Home></Home>} />
-                    
-
-                }
-
-                <Route path="/selectspecialty" element={ <SelectSpecialty></SelectSpecialty> } />
-            
-
-                {/* Redirección por defecto */}
-
-            <Route path="/*" element={<Navigate to="/auth" />} />
-
-            <Route path="/calendar" element={<CalendarPage />} />
-
-            <Route path="/myaccount" element={<MyAccount />} />
-
-            <Route path="/appointments" element={<Appointments />} /> 
-
-            <Route path="/doctors" element={<Doctors />} />            
-            
-            
-            </Routes>
-
-
-        </div>
-   
-
-    );
-    
-};
-
+        {/* Redirecciones por defecto */}
+        <Route path="/" element={<Navigate to={isAuthenticated() ? "/home" : "/auth"} replace />} />
+        <Route path="/*" element={<Navigate to="/auth" replace />} />
+      </Routes>
+    </div>
+  )
+}
