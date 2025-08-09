@@ -34,6 +34,8 @@ export const Appointments = ({
 
   const nextAppointment = useMemo( () => getNextAppointment(appointments), [appointments] );
 
+  const username = localStorage.getItem('username') || 'Usuario';
+
   return (
 
     <main className="appointments-container">
@@ -42,7 +44,7 @@ export const Appointments = ({
         <header className="appointments-header">
 
             <h1 className="appointments-appName">CitaPro</h1>
-            <p className="appointments-greeting"> Hola, <strong>{userName} </strong> </p>
+            <p className="appointments-greeting"> Hola, <strong>{username} </strong> </p>
 
         </header>
 

@@ -1,15 +1,16 @@
+// src/Calendar/pages/Home.jsx
 import React from 'react';
-
 import '../../styles/CALENDAR/Home.css';
 
 export const Home = () => {
+  // Obtener el nombre del usuario desde localStorage, con valor por defecto
+  const username = localStorage.getItem('username') || 'Usuario';
+
   return (
     <div className="home">
-      
-
       <div className="container">
         <section className="welcome">
-          <h2>Bienvenido, Ana 👋</h2>
+          <h2>Bienvenido, {username} 👋</h2>
           <p>Tu salud, organizada desde un solo lugar.</p>
         </section>
 
