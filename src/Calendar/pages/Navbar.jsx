@@ -10,7 +10,6 @@ export const Navbar = () => {
           <li><a href="/dashboard">Home</a></li>
           <li><a href="/appointments">Appointments</a></li>
           <li><a href="/doctors">Doctors</a></li>
-          <li><a href="/specialties">Specialties</a></li>
           <li><a href="/payments">Payments</a></li>
           <li><a href="/records">Medical Records</a></li>
         </ul>

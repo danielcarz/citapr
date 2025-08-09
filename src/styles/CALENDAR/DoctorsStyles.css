@@ -1,0 +1,136 @@
+/* Página Doctores – CitaPro (simple, responsive) */
+
+:root{
+  --cp-primary:#2563eb;
+  --cp-bg:#f8fafb;
+  --cp-surface:#ffffff;
+  --cp-text:#0f172a;
+  --cp-muted:#64748b;
+  --cp-border:#e2e8f0;
+  --radius:14px;
+  --shadow:0 8px 20px rgba(2,6,23,.06);
+}
+
+.drs-page{
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  background: var(--cp-bg);
+  color: var(--cp-text);
+  padding: 20px;
+}
+
+.drs-header{
+  margin: 0 0 18px 0;
+  border-bottom: 2px solid var(--cp-border);
+  padding-bottom: 10px;
+}
+.drs-brand{
+  margin: 0;
+  color: var(--cp-primary);
+  font-size: 28px;
+  font-weight: 800;
+}
+.drs-sub{
+  margin: 4px 0 0 0;
+  color: var(--cp-muted);
+  font-size: 14px;
+}
+
+.drs-layout{
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 16px;
+}
+@media (max-width: 900px){
+  .drs-layout{ grid-template-columns: 1fr; }
+}
+
+/* Aside: especialidades */
+.drs-aside{
+  background: var(--cp-surface);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+.drs-aside-title{
+  margin: 0 0 10px 0;
+  font-size: 18px;
+}
+.drs-spec-list{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.drs-spec-item{
+  background: #eef2ff;
+  border: 1px solid #e0e7ff;
+  color: #1e293b;
+  padding: 8px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  width: fit-content;
+}
+
+/* Grid de doctores */
+.drs-grid{
+  background: var(--cp-surface);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 12px;
+}
+@media (max-width: 700px){
+  .drs-grid{ grid-template-columns: 1fr; }
+}
+
+/* Card */
+.drs-card{
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--cp-border);
+  border-radius: 12px;
+  background: #fff;
+}
+@media (max-width: 500px){
+  .drs-card{ grid-template-columns: 1fr; text-align: center; }
+}
+
+/* Avatar simple (iniciales) */
+.drs-avatar{
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: #e0f2fe;
+  border: 1px solid #bae6fd;
+  display: grid; place-items: center;
+  font-weight: 800;
+  color: #075985;
+}
+.drs-initials{ font-size: 14px; }
+
+/* Info */
+.drs-info{}
+.drs-name{ margin: 0; font-size: 16px; }
+.drs-spec{ margin: 2px 0 0 0; color: var(--cp-muted); font-size: 14px; }
+.drs-loc{ margin: 2px 0 0 0; color: #1f2937; font-size: 13px; }
+
+/* Acción */
+.drs-actions{}
+.drs-btn{
+  background: var(--cp-primary);
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.drs-btn:hover{ filter: brightness(1.05); }
