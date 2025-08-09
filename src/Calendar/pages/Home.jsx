@@ -1,10 +1,12 @@
 // src/Calendar/pages/Home.jsx
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import '../../styles/CALENDAR/Home.css';
 
 export const Home = () => {
   // Obtener el nombre del usuario desde localStorage, con valor por defecto
   const username = localStorage.getItem('username') || 'Usuario';
+  const navigate = useNavigate();
 
   return (
     <div className="home">
@@ -18,11 +20,23 @@ export const Home = () => {
           <h3>📅 Próxima Cita</h3>
           <p><strong>Fecha:</strong> 4 de Agosto, 3:00 PM</p>
           <p><strong>Médico:</strong> Dra. Gómez (Pediatra)</p>
-          <button>Ver Detalles</button>
+          <button type="button">Ver Detalles</button>
         </section>
 
         <section className="quick-actions">
-          <div className="card">➕<br />Agendar Cita</div>
+          <div
+            className="card"
+            onClick={() => navigate('/selectspecialty')}
+            style={{ cursor: 'pointer' }}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') navigate('/selectspecialty');
+            }}
+          >
+            ➕<br />Agendar Cita
+          </div>
+
           <div className="card">📄<br />Historial Médico</div>
           <div className="card">👨‍⚕️<br />Doctores</div>
           <div className="card">💳<br />Pagos</div>
@@ -53,4 +67,4 @@ export const Home = () => {
       </div>
     </div>
   );
-};
+}; 

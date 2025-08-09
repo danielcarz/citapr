@@ -10,6 +10,7 @@ import { Navbar } from '../Calendar/pages/Navbar.jsx'
 import { Home } from '../Calendar/pages/Home.jsx'
 import { Appointments } from '../Calendar/pages/Appointments.jsx'
 import { Doctors } from '../Calendar/pages/Doctors.jsx'
+import { MedicalRecords } from '../Calendar/pages/MedicalRecords.jsx'
 
 // Chequeo súper simple usando localStorage (sin context)
 const isAuthenticated = () => localStorage.getItem('auth') === 'true'
@@ -80,6 +81,15 @@ export const AppRouter = () => {
               <Doctors />
             </ProtectedRoute>
           }
+        />
+
+        <Route
+          path="/records"   
+            element={
+                <ProtectedRoute>
+                    <MedicalRecords />
+                </ProtectedRoute>
+                }
         />
 
         {/* Redirecciones por defecto */}
