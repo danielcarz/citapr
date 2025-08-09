@@ -1,0 +1,68 @@
+.appointments-container {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: #f9fafb;
+  color: #0f172a;
+}
+
+.appointments-header {
+  margin-bottom: 20px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 10px; 
+}
+
+.appointments-appName {
+  font-size: 28px;
+  font-weight: bold;
+  color: #2563eb;
+  margin: 0;
+}
+
+.appointments-greeting {
+  font-size: 16px;
+  color: #64748b;
+  margin-top: 5px;
+}
+
+.appointments-section {
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.appointments-sectionTitle {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.appointments-appointmentText {
+  font-size: 16px;
+  color: #334155;
+}
+
+.appointments-noAppointments {
+  font-size: 16px;
+  color: #ef4444;
+}
+
+.appointments-button {
+  background-color: #2563eb;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.appointments-healthMessage {
+  font-size: 15px;
+  color: #475569;
+  margin-top: 5px;
+  line-height: 1.4;
+}

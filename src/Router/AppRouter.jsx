@@ -7,6 +7,8 @@ import { MyAccount } from '../Calendar/pages/MyAccount.jsx';
 import { SelectSpecialty } from '../Calendar/pages/SelectEspecialty.jsx';
 import { Navbar } from '../Calendar/pages/Navbar.jsx';
 import { Home } from '../Calendar/pages/Home.jsx';
+import { Appointments } from '../Calendar/pages/Appointments.jsx';
+
 
 
 
@@ -45,7 +47,9 @@ export const AppRouter = () => {
 
             <Route path="/calendar" element={<CalendarPage />} />
 
-            <Route path="/myaccount" element={<MyAccount />} /> 
+            <Route path="/myaccount" element={<MyAccount />} />
+
+            <Route path="/appointments" element={<Appointments />} /> 
             
             
             

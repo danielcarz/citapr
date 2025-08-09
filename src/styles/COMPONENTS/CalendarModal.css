@@ -1,0 +1,26 @@
+/* src/styles/COMPONENTS/modal.css */
+.modal-overlay {
+  position: fixed;
+  inset: 0; /* top, right, bottom, left: 0 */
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 10000;              /* por encima del calendario */
+  pointer-events: auto;        /* captura clics */
+}
+
+.modal-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 16px 20px;
+  min-width: 320px;
+  outline: none;
+  z-index: 10001;
+}
+
+/* (opcional) por si algún style global desactiva eventos */
+.modal-content * {
+  pointer-events: auto;
+}

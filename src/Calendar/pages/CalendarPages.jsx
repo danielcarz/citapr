@@ -4,6 +4,7 @@ import { addHours } from 'date-fns';
 import { localizer, getMessageEs } from '../../Helpers/';
 
 import { CalendarEvents } from '../Components/CalendarEvents.jsx';
+import { CalendarModal } from '../Components/CalendarModal.jsx';
 
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 
@@ -16,7 +17,7 @@ const events = [{
   user: { _id: '123', name: 'John Doe' }
 }];
 
-export const CalendarPage = () => {
+export const CalendarPage = (  ) => {
 
    const [currentView, setCurrentView] = useState(
     () => localStorage.getItem('lastView') || 'month');
@@ -65,6 +66,9 @@ export const CalendarPage = () => {
         onDoubleClickEvent={ onDoubleClick }
         onView={ onViewChanged }
       />
+
+      <CalendarModal />
+
     </div>
   );
 };
