@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+:root{
+  /* Paleta consistente con CitaPro */
+  --brand-700:#183B7A;
+  --brand-500:#2756A3;
+  --brand-300:#A9C5FF;
+  --bg:#EEF4FB;
+  --surface:#FFFFFF;
+  --text:#0E1A2F;
+  --muted:#6F7A90;
+  --stroke:rgba(16,38,84,0.10);
+  --ok:#21C07A;
+  --error:#FF5A5F;
+  --shadow:0 10px 24px rgba(16,38,84,.08);
+}
+
+.sa-page{
+  font-family:'Nunito', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  padding:16px;
+}
+
+.sa-header h2{
+  margin:0 0 4px; font-weight:800; color:var(--brand-700);
+  font-size:clamp(22px,3vw,28px);
+}
+.sa-sub{ margin:0 0 16px; color:var(--muted); }
+
+.sa-form{
+  background:var(--surface);
+  border:1px solid var(--stroke);
+  border-radius:16px;
+  box-shadow:var(--shadow);
+  padding:16px;
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap:16px;
+}
+
+.sa-field{
+  display:flex; flex-direction:column; gap:6px;
+}
+
+.sa-field label{ font-weight:700; }
+.sa-field input[type="date"],
+.sa-field select,
+.sa-field textarea{
+  background:#F6F9FF; color:var(--text);
+  border:1px solid var(--stroke);
+  border-radius:12px;
+  padding:10px 12px; outline:none;
+}
+
+.sa-error{
+  color:#9B1C20; background:rgba(255,90,95,.10);
+  border:1px solid rgba(255,90,95,.35);
+  border-radius:8px; padding:6px 8px; font-size:13px;
+}
+
+.sa-slots{
+  display:flex; flex-wrap:wrap; gap:8px;
+}
+.sa-slot{
+  background:#F6F9FF;
+  border:1px solid var(--stroke);
+  border-radius:10px;
+  padding:8px 10px;
+  cursor:pointer;
+  font-weight:700;
+}
+.sa-slot.active{
+  background:var(--brand-700);
+  color:#fff;
+  border-color:transparent;
+}
+
+.sa-review{
+  grid-column:1 / -1;
+  background:#FAFBFF;
+  border:1px dashed var(--brand-300);
+  border-radius:12px;
+  padding:12px;
+}
+.sa-review h4{ margin:0 0 8px; font-weight:800; color:var(--brand-700); }
+.sa-review ul{ margin:0; padding-left:18px; }
+
+.sa-actions{
+  grid-column:1 / -1;
+  display:flex; gap:10px; justify-content:flex-end;
+}
+.sa-btn{
+  background:var(--brand-700); color:#fff;
+  border:none; padding:10px 14px; border-radius:12px;
+  font-weight:800; cursor:pointer;
+}
+.sa-btn[disabled]{ opacity:.7; cursor:not-allowed; }
+.sa-btn:hover{ filter:brightness(1.06); }
+
+.sa-ghost{
+  background:transparent; color:var(--brand-700);
+  border:1px solid var(--brand-300);
+}
+
+@media (max-width: 800px){
+  .sa-form{ grid-template-columns:1fr; }
+}

@@ -11,6 +11,7 @@ import { Home } from '../Calendar/pages/Home.jsx'
 import { Appointments } from '../Calendar/pages/Appointments.jsx'
 import { Doctors } from '../Calendar/pages/Doctors.jsx'
 import { MedicalRecords } from '../Calendar/pages/MedicalRecords.jsx'
+import { ScheduleAppointment } from '../Calendar/pages/ScheduleAppointment.jsx'
 
 // Chequeo súper simple usando localStorage (sin context)
 const isAuthenticated = () => localStorage.getItem('auth') === 'true'
@@ -90,6 +91,24 @@ export const AppRouter = () => {
                     <MedicalRecords />
                 </ProtectedRoute>
                 }
+        />
+
+        <Route
+          path="/appointments"
+            element={
+                <ProtectedRoute>
+                    <Appointments />
+                </ProtectedRoute>
+            }
+        />
+
+        <Route
+          path="/scheduleappointment"
+            element={
+                <ProtectedRoute>
+                    <ScheduleAppointment />
+                </ProtectedRoute>
+            }
         />
 
         {/* Redirecciones por defecto */}
